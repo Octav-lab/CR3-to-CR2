@@ -77,9 +77,9 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 13px 18px;
+            padding: 12px 16px;
             width: 100%;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
@@ -99,7 +99,7 @@
         }
 
         .btn-primary-solid {
-            background: rgba(85, 107, 47, 0.18);
+            background: rgba(85, 107, 47, 0.2);
             border-color: var(--olive-light);
         }
 
@@ -107,8 +107,8 @@
             border-style: dashed;
             border-width: 1px;
             box-shadow: none;
-            font-size: 0.8rem;
-            padding: 10px 12px;
+            font-size: 0.78rem;
+            padding: 9px 12px;
         }
 
         .btn-mini {
@@ -125,27 +125,33 @@
             text-transform: uppercase;
         }
 
-        .btn-mini:hover,
-        .btn-mini:active {
+        .btn-mini:hover:not(:disabled),
+        .btn-mini:active:not(:disabled) {
             background: var(--olive);
             color: var(--bg);
         }
 
+        .btn-mini:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
         .input-matrix {
-            width: 100%;
             background: #0a0a0a;
             color: var(--olive-light);
             border: 1px solid var(--olive);
-            border-radius: 6px;
-            padding: 12px;
+            border-radius: 5px;
+            padding: 8px 10px;
             font-family: inherit;
-            font-size: 16px;
+            font-size: 16px; /* previne auto-zoom pe iOS */
             outline: none;
+            min-width: 0;
+            flex: 1;
         }
 
         .input-matrix:focus {
             border-color: var(--olive-light);
-            box-shadow: 0 0 10px var(--glow);
+            box-shadow: 0 0 8px var(--glow);
         }
 
         /* ECRAN 1: UPLOAD */
@@ -175,39 +181,14 @@
             font-size: 0.9rem;
             line-height: 1.5;
             opacity: 0.85;
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
 
         .subtitle small {
             display: block;
-            margin-top: 6px;
-            font-size: 0.75rem;
-            opacity: 0.7;
-        }
-
-        .option-box {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            border: 1px solid var(--olive-dim);
-            background: var(--panel);
-            border-radius: 6px;
-            padding: 11px 12px;
-            margin-bottom: 22px;
+            margin-top: 8px;
             font-size: 0.76rem;
-            cursor: pointer;
-            user-select: none;
-            text-align: left;
-        }
-
-        .option-box input {
-            accent-color: var(--olive-light);
-            width: 18px;
-            height: 18px;
-            flex-shrink: 0;
-            cursor: pointer;
+            opacity: 0.72;
         }
 
         .upload-pulse {
@@ -242,14 +223,14 @@
             border-radius: 6px;
             background: var(--panel);
             padding: 8px 10px;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             flex-shrink: 0;
         }
 
         .status-stats {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px 14px;
+            gap: 3px 12px;
             min-width: 0;
         }
 
@@ -274,17 +255,17 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            padding: 10px;
+            padding: 9px;
         }
 
         .panel-title {
             text-align: center;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: bold;
             letter-spacing: 0.14em;
             border-bottom: 1px solid var(--olive-dim);
             padding-bottom: 6px;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             flex-shrink: 0;
         }
 
@@ -299,13 +280,29 @@
             padding-right: 4px;
         }
 
+        /* SEPARATOR LOT */
+        .batch-divider {
+            font-size: 0.68rem;
+            font-weight: bold;
+            letter-spacing: 0.08em;
+            color: var(--olive-light);
+            background: rgba(85, 107, 47, 0.14);
+            border-left: 3px solid var(--olive-light);
+            padding: 4px 6px;
+            margin: 6px 0 2px;
+        }
+
+        .batch-divider:first-child {
+            margin-top: 0;
+        }
+
         /* TUB ANIMAȚIE */
         .tube-wrapper {
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            height: 28px;
+            height: 24px;
             width: 100%;
         }
 
@@ -323,18 +320,18 @@
             left: 0;
             top: 0;
             width: 100%;
-            height: 14px;
+            height: 12px;
             background: var(--olive-light);
             box-shadow: 0 0 12px 4px var(--olive-light);
             opacity: 0;
         }
 
         .animate-packet {
-            animation: moveDown 0.45s ease-in-out forwards;
+            animation: moveDown 0.4s ease-in-out forwards;
         }
 
         @keyframes moveDown {
-            0% { top: -14px; opacity: 1; }
+            0% { top: -12px; opacity: 1; }
             85% { opacity: 1; }
             100% { top: 100%; opacity: 0; }
         }
@@ -347,7 +344,7 @@
             .panel { padding: 14px; }
             .panel-title { font-size: 0.9rem; }
             .tube-wrapper {
-                width: 72px;
+                width: 68px;
                 height: 100%;
             }
             .tube-line {
@@ -359,7 +356,7 @@
                 height: 100%;
             }
             .animate-packet {
-                animation: moveRight 0.45s ease-in-out forwards;
+                animation: moveRight 0.4s ease-in-out forwards;
             }
         }
 
@@ -375,11 +372,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            padding: 7px 4px;
+            padding: 6px 4px;
             border-bottom: 1px dashed var(--olive-dim);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             opacity: 0;
-            animation: fadeIn 0.25s ease-out forwards;
+            animation: fadeIn 0.2s ease-out forwards;
         }
 
         .file-item.target-row {
@@ -401,7 +398,7 @@
         }
 
         .file-size {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             opacity: 0.8;
             font-weight: bold;
         }
@@ -417,9 +414,9 @@
             border: 1px solid var(--olive);
             color: var(--olive-light);
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: bold;
-            padding: 6px 9px;
+            padding: 5px 8px;
             border-radius: 4px;
             cursor: pointer;
             white-space: nowrap;
@@ -431,38 +428,88 @@
             color: var(--bg);
         }
 
-        .btn-dl-row.is-sent {
-            border-style: dashed;
-            opacity: 0.85;
-        }
-
         .btn-dl-row.is-downloaded {
             background: rgba(85, 107, 47, 0.2);
             border-color: var(--olive-light);
         }
 
-        /* BARA DE ACȚIUNI FINALE (Jos, fixă, ușor de apăsat cu degetul) */
+        /* ZONA LOTURI DE 20 (Jos, fixă) */
         .action-bar {
             flex-shrink: 0;
-            border: 1px solid var(--olive-dim);
+            border: 1px solid var(--olive);
             border-radius: 8px;
             background: var(--panel);
-            padding: 10px;
+            padding: 9px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
 
-        .action-row {
+        .zip-name-row {
             display: flex;
+            align-items: center;
             gap: 8px;
+            font-size: 0.72rem;
         }
 
-        .action-row > button {
-            flex: 1;
+        .zip-name-row label {
+            white-space: nowrap;
+            opacity: 0.85;
+            font-weight: bold;
         }
 
-        /* OVERLAY-URI (ZIP & EROARE) */
+        .batch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+            gap: 6px;
+            max-height: 76px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .batch-pill {
+            background: transparent;
+            border: 1px solid var(--olive);
+            color: var(--olive-light);
+            font-family: inherit;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 7px 6px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            line-height: 1.25;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .batch-pill:hover:not(:disabled),
+        .batch-pill:active:not(:disabled) {
+            background: var(--olive);
+            color: var(--bg);
+        }
+
+        .batch-pill.is-downloaded {
+            background: rgba(85, 107, 47, 0.22);
+            border-color: var(--olive-light);
+        }
+
+        .batch-pill:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .progress-line {
+            font-size: 0.72rem;
+            color: var(--olive-light);
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-height: 1em;
+        }
+
+        /* MODAL EROARE */
         .overlay {
             position: fixed;
             inset: 0;
@@ -479,9 +526,9 @@
             width: 100%;
             max-width: 390px;
             background: #0a0a0a;
-            border: 2px solid var(--olive);
+            border: 2px solid var(--alert);
             border-radius: 8px;
-            box-shadow: 0 0 24px var(--glow);
+            box-shadow: 0 0 24px rgba(217, 56, 56, 0.4);
             padding: 20px;
             display: flex;
             flex-direction: column;
@@ -489,35 +536,18 @@
             text-align: center;
         }
 
-        .modal-card.error {
-            border-color: var(--alert);
-            box-shadow: 0 0 24px rgba(217, 56, 56, 0.4);
-        }
-
         .modal-title {
             font-size: 1.15rem;
             font-weight: bold;
             letter-spacing: 0.12em;
-            color: var(--olive-light);
-        }
-
-        .modal-card.error .modal-title,
-        .modal-card.error .modal-text {
             color: var(--alert);
         }
 
         .modal-text {
             font-size: 0.82rem;
             line-height: 1.45;
+            color: var(--alert);
             white-space: pre-line;
-        }
-
-        .field-label {
-            text-align: left;
-            font-size: 0.78rem;
-            opacity: 0.85;
-            display: block;
-            margin-bottom: 6px;
         }
 
         .btn-error {
@@ -537,25 +567,10 @@
 
     <!-- MODAL EROARE -->
     <div id="errorModal" class="overlay hidden" role="dialog" aria-modal="true">
-        <div class="modal-card error">
+        <div class="modal-card">
             <h2 class="modal-title">SYSTEM_ERROR</h2>
             <p id="errorMessage" class="modal-text">Fișier invalid detectat.</p>
             <button type="button" onclick="closeError()" class="btn-matrix btn-error">[ ÎNCHIDE ]</button>
-        </div>
-    </div>
-
-    <!-- OVERLAY ZIP (STREAMING BLOB, FĂRĂ JSZIP) -->
-    <div id="zipModal" class="overlay hidden" role="dialog" aria-modal="true">
-        <div class="modal-card">
-            <h2 class="modal-title">ARHIVARE_ZIP</h2>
-            <p id="zipInfo" class="modal-text"></p>
-            <div>
-                <label for="zipName" class="field-label">Nume arhivă ZIP:</label>
-                <input type="text" id="zipName" value="Pachet_Date_CR2" class="input-matrix" placeholder="nume_arhiva" autocomplete="off">
-            </div>
-            <p id="zipProgress" class="modal-text hidden"></p>
-            <button type="button" id="zipBuildBtn" onclick="downloadZip()" class="btn-matrix btn-primary-solid">[ GENEREAZĂ &amp; DESCARCĂ ZIP ]</button>
-            <button type="button" onclick="closeZipModal()" class="btn-matrix btn-dashed">&lt; ÎNAPOI</button>
         </div>
     </div>
 
@@ -563,14 +578,9 @@
     <main id="uploadView">
         <h1 class="title-main">DATA_LINK</h1>
         <p class="subtitle">
-            Selectează fișiere RAW (.CR3 / .CR2). Calitatea rămâne 100% originală.
-            <small>Fără limită • ZIP cu consum mic de RAM + descărcare 1 câte 1</small>
+            Încarcă oricâte poze RAW (.CR3 / .CR2). Calitatea rămâne 100% originală.
+            <small>Se împart automat în loturi de câte 20 poze (.ZIP), fără crash RAM.</small>
         </p>
-
-        <label class="option-box" for="autoDownloadToggle">
-            <input type="checkbox" id="autoDownloadToggle">
-            <span>AUTO_DOWNLOAD la încărcare (atenție: browserul cere permisiune pentru mai multe fișiere)</span>
-        </label>
 
         <label for="fileInput" class="btn-matrix upload-pulse">[ INIȚIAZĂ UPLOAD ]</label>
         <input type="file" id="fileInput" multiple class="sr-only" onchange="handleFiles(event)">
@@ -580,8 +590,8 @@
     <main id="processingView" class="hidden">
         <div class="status-bar">
             <div class="status-stats">
-                <span>PROCESATE: <strong id="processedCounter">0 / 0</strong></span>
-                <span>DESCĂRCATE: <strong id="downloadedCounter">0 / 0</strong></span>
+                <span>POZE: <strong id="processedCounter">0 / 0</strong></span>
+                <span>LOTURI: <strong id="batchCounter">0 / 0</strong></span>
                 <span>TOTAL: <strong id="totalSizeLabel">0.00 MB</strong></span>
             </div>
             <button type="button" onclick="resetApp()" class="btn-mini">[ &lt; ÎNAPOI ]</button>
@@ -606,21 +616,26 @@
         </div>
 
         <div id="actionBar" class="action-bar hidden">
-            <button type="button" id="nextDownloadBtn" onclick="downloadNext()" class="btn-matrix btn-primary-solid">
-                [ ⬇️ DESCARCĂ #01 ]
-            </button>
-            <div class="action-row">
-                <button type="button" onclick="openZipModal()" class="btn-matrix btn-dashed">[ 📦 DESCARCĂ ZIP ]</button>
-                <button type="button" onclick="resetApp()" class="btn-matrix btn-dashed">[ ALTE POZE ]</button>
+            <div class="zip-name-row">
+                <label for="zipName">NUME ZIP:</label>
+                <input type="text" id="zipName" value="Pachet_Date_CR2" class="input-matrix" placeholder="nume_arhiva" autocomplete="off">
             </div>
+
+            <button type="button" id="nextBatchBtn" onclick="downloadNextBatch()" class="btn-matrix btn-primary-solid">
+                [ 📦 DESCARCĂ LOT 1 ]
+            </button>
+
+            <div id="batchProgress" class="progress-line hidden"></div>
+
+            <div id="batchGrid" class="batch-grid"></div>
         </div>
     </main>
 
     <script>
-        const AUTO_DELAY_MS = 1200;
+        const BATCH_SIZE = 20;               // Numărul de poze per arhivă ZIP
         const SINGLE_REVOKE_MS = 15000;
-        const ZIP_REVOKE_MS = 90000;
-        const CRC_CHUNK_BYTES = 2 * 1024 * 1024; // 2 MB chunk => consum RAM minim
+        const ZIP_REVOKE_MS = 120000;        // 2 minute ca descărcările consecutive să nu se întrerupă
+        const CRC_CHUNK_BYTES = 2 * 1024 * 1024; // 2 MB chunk => RAM minim
         const ZIP32_MAX_BYTES = 0xFFFFFFFF;
         const ZIP32_MAX_FILES = 0xFFFF;
 
@@ -634,13 +649,14 @@
         }
 
         let fileDataArray = [];
-        let downloadedSet = new Set();
-        let nextIndex = 0;
+        let batches = [];
+        let downloadedBatches = new Set();
+        let downloadedSingles = new Set();
+        let nextBatchIdx = 0;
         let totalSizeBytes = 0;
         let currentRunId = 0;
         let isBuildingZip = false;
-        let activeZipUrl = null;
-        let zipRevokeTimer = null;
+        let activeObjectUrls = [];
 
         function formatMB(bytes) {
             return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
@@ -663,83 +679,109 @@
             document.getElementById('errorModal').classList.add('hidden');
         }
 
-        function releaseZipUrl() {
-            if (zipRevokeTimer) {
-                clearTimeout(zipRevokeTimer);
-                zipRevokeTimer = null;
+        function trackObjectUrl(url, revokeAfterMs) {
+            const entry = { url, timer: null };
+            entry.timer = setTimeout(() => {
+                URL.revokeObjectURL(url);
+                activeObjectUrls = activeObjectUrls.filter(x => x !== entry);
+            }, revokeAfterMs);
+            activeObjectUrls.push(entry);
+        }
+
+        function revokeAllObjectUrls() {
+            for (let i = 0; i < activeObjectUrls.length; i++) {
+                clearTimeout(activeObjectUrls[i].timer);
+                URL.revokeObjectURL(activeObjectUrls[i].url);
             }
-            if (activeZipUrl) {
-                URL.revokeObjectURL(activeZipUrl);
-                activeZipUrl = null;
-            }
+            activeObjectUrls = [];
+        }
+
+        function getSafeZipBaseName() {
+            const raw = document.getElementById('zipName').value.trim() || 'Pachet_Date_CR2';
+            return raw.replace(/\.zip$/i, '').replace(/[\/\\:*?"<>|]/g, '_').trim() || 'Pachet_Date_CR2';
         }
 
         function updateCounters(processedCount) {
-            const total = fileDataArray.length;
+            const totalFiles = fileDataArray.length;
             if (typeof processedCount === 'number') {
-                document.getElementById('processedCounter').textContent = `${processedCount} / ${total}`;
+                document.getElementById('processedCounter').textContent = `${processedCount} / ${totalFiles}`;
             }
-            document.getElementById('downloadedCounter').textContent = `${downloadedSet.size} / ${total}`;
+            document.getElementById('batchCounter').textContent = `${downloadedBatches.size} / ${batches.length}`;
             document.getElementById('totalSizeLabel').textContent = formatMB(totalSizeBytes);
-            updateNextButton();
+            updateNextBatchButton();
         }
 
-        function updateNextButton() {
-            const btn = document.getElementById('nextDownloadBtn');
-            const total = fileDataArray.length;
+        function updateNextBatchButton() {
+            const btn = document.getElementById('nextBatchBtn');
+            const total = batches.length;
             if (total === 0) return;
 
-            if (downloadedSet.size >= total) {
-                btn.textContent = `[ ✔️ TOATE DESCĂRCATE (${total}/${total}) ]`;
-                btn.disabled = false;
+            if (downloadedBatches.size >= total) {
+                btn.textContent = `[ ✔️ TOATE LOTURILE (${total}/${total}) • REIA LOT 1 ]`;
                 return;
             }
 
-            // Caută următorul fișier nedescărcat
             for (let offset = 0; offset < total; offset++) {
-                const candidate = (nextIndex + offset) % total;
-                if (!downloadedSet.has(candidate)) {
-                    nextIndex = candidate;
+                const candidate = (nextBatchIdx + offset) % total;
+                if (!downloadedBatches.has(candidate)) {
+                    nextBatchIdx = candidate;
                     break;
                 }
             }
 
-            btn.textContent = `[ ⬇️ DESCARCĂ ${padIndex(nextIndex)} / ${total} (${fileDataArray[nextIndex].sizeStr}) ]`;
-            btn.disabled = false;
+            const b = batches[nextBatchIdx];
+            btn.textContent = `[ 📦 DESCARCĂ LOT ${nextBatchIdx + 1}/${total} (${b.rangeLabel} • ${formatMB(b.totalBytes)}) ]`;
         }
 
-        function openZipModal() {
-            const modal = document.getElementById('zipModal');
-            document.getElementById('zipInfo').textContent =
-                `${fileDataArray.length} fișiere • ${formatMB(totalSizeBytes)}\nMod STORE (fără compresie, calitate 100%, RAM minim).`;
-            const prog = document.getElementById('zipProgress');
-            prog.classList.add('hidden');
-            prog.textContent = '';
-            modal.classList.remove('hidden');
+        function setBatchControlsDisabled(disabled) {
+            document.getElementById('nextBatchBtn').disabled = disabled;
+            document.getElementById('zipName').disabled = disabled;
+            const pills = document.querySelectorAll('.batch-pill');
+            for (let i = 0; i < pills.length; i++) {
+                pills[i].disabled = disabled;
+            }
         }
 
-        function closeZipModal() {
-            if (isBuildingZip) return;
-            document.getElementById('zipModal').classList.add('hidden');
+        function renderBatchButtons() {
+            const grid = document.getElementById('batchGrid');
+            grid.replaceChildren();
+
+            for (let i = 0; i < batches.length; i++) {
+                const b = batches[i];
+                const pill = document.createElement('button');
+                pill.type = 'button';
+                pill.id = `batch-pill-${i}`;
+                pill.className = 'batch-pill' + (downloadedBatches.has(i) ? ' is-downloaded' : '');
+                const prefix = downloadedBatches.has(i) ? '✔️ ' : '📦 ';
+                pill.textContent = `${prefix}LOT ${i + 1}\n${b.rangeLabel}`;
+                pill.title = `${b.items.length} poze • ${formatMB(b.totalBytes)}`;
+                pill.addEventListener('click', () => downloadBatch(i));
+                grid.appendChild(pill);
+            }
         }
 
         function resetApp() {
             currentRunId++;
             isBuildingZip = false;
-            releaseZipUrl();
+            revokeAllObjectUrls();
 
             fileDataArray = [];
-            downloadedSet.clear();
-            nextIndex = 0;
+            batches = [];
+            downloadedBatches.clear();
+            downloadedSingles.clear();
+            nextBatchIdx = 0;
             totalSizeBytes = 0;
 
             document.getElementById('fileInput').value = '';
             document.getElementById('sourceList').replaceChildren();
             document.getElementById('targetList').replaceChildren();
+            document.getElementById('batchGrid').replaceChildren();
 
-            document.getElementById('zipModal').classList.add('hidden');
-            document.getElementById('zipBuildBtn').disabled = false;
-            document.getElementById('zipBuildBtn').textContent = '[ GENEREAZĂ & DESCARCĂ ZIP ]';
+            const prog = document.getElementById('batchProgress');
+            prog.classList.add('hidden');
+            prog.textContent = '';
+
+            setBatchControlsDisabled(false);
 
             document.getElementById('actionBar').classList.add('hidden');
             document.getElementById('processingView').classList.add('hidden');
@@ -755,54 +797,28 @@
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
-            setTimeout(() => URL.revokeObjectURL(url), revokeAfterMs);
+            trackObjectUrl(url, revokeAfterMs);
         }
 
-        function downloadIndividualFile(index, isManualClick) {
+        function downloadIndividualFile(index) {
             const item = fileDataArray[index];
             if (!item) return;
 
             triggerDownloadBlob(item.file, item.newName, SINGLE_REVOKE_MS);
+            downloadedSingles.add(index);
 
             const rowBtn = document.getElementById(`btn-dl-${index}`);
-            if (isManualClick) {
-                downloadedSet.add(index);
-                nextIndex = (index + 1) % fileDataArray.length;
-                if (rowBtn) {
-                    rowBtn.textContent = `[ ✔️ ${padIndex(index)} ]`;
-                    rowBtn.classList.remove('is-sent');
-                    rowBtn.classList.add('is-downloaded');
-                }
-            } else if (rowBtn && !downloadedSet.has(index)) {
-                rowBtn.textContent = `[ ${padIndex(index)} TRIMIS ]`;
-                rowBtn.classList.add('is-sent');
+            if (rowBtn) {
+                rowBtn.textContent = `[ ✔️ ${padIndex(index)} ]`;
+                rowBtn.classList.add('is-downloaded');
             }
-
-            updateCounters();
         }
 
-        function downloadNext() {
-            const total = fileDataArray.length;
-            if (total === 0) return;
-
-            // Dacă toate au fost deja bifate, reia descărcarea de la #01
-            if (downloadedSet.size >= total) {
-                downloadedSet.clear();
-                nextIndex = 0;
-                for (let i = 0; i < total; i++) {
-                    const b = document.getElementById(`btn-dl-${i}`);
-                    if (b) {
-                        b.textContent = `[ ${padIndex(i)} ⬇️ ]`;
-                        b.classList.remove('is-downloaded', 'is-sent');
-                    }
-                }
-            }
-
-            const idx = nextIndex;
-            downloadIndividualFile(idx, true);
-
-            const rowBtn = document.getElementById(`btn-dl-${idx}`);
-            if (rowBtn) rowBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        function createBatchDivider(batchIdx, batch) {
+            const div = document.createElement('div');
+            div.className = 'batch-divider';
+            div.textContent = `LOT ${batchIdx + 1}: ${batch.rangeLabel} (${batch.items.length} poze • ${formatMB(batch.totalBytes)})`;
+            return div;
         }
 
         function createFileRow(tag, name, sizeStr, btnIndex) {
@@ -829,8 +845,9 @@
                 btn.type = 'button';
                 btn.id = `btn-dl-${btnIndex}`;
                 btn.className = 'btn-dl-row';
-                btn.textContent = `[ ${tag} ⬇️ ]`;
-                btn.addEventListener('click', () => downloadIndividualFile(btnIndex, true));
+                btn.textContent = `[ ⬇️ ]`;
+                btn.title = 'Descarcă doar această poză';
+                btn.addEventListener('click', () => downloadIndividualFile(btnIndex));
                 row.appendChild(btn);
             }
 
@@ -858,6 +875,24 @@
             return candidate;
         }
 
+        function buildBatches(items) {
+            const result = [];
+            for (let start = 0; start < items.length; start += BATCH_SIZE) {
+                const slice = items.slice(start, start + BATCH_SIZE);
+                const end = start + slice.length - 1;
+                let sum = 0;
+                for (let j = 0; j < slice.length; j++) sum += slice[j].file.size;
+                result.push({
+                    start,
+                    end,
+                    rangeLabel: `${padIndex(start)}–${padIndex(end)}`,
+                    items: slice,
+                    totalBytes: sum
+                });
+            }
+            return result;
+        }
+
         async function handleFiles(event) {
             const rawFiles = Array.from(event.target.files || []);
             event.target.value = '';
@@ -872,11 +907,11 @@
             }
 
             const runId = ++currentRunId;
-            const autoDownload = document.getElementById('autoDownloadToggle').checked;
             const usedNames = new Map();
 
-            downloadedSet.clear();
-            nextIndex = 0;
+            downloadedBatches.clear();
+            downloadedSingles.clear();
+            nextBatchIdx = 0;
             totalSizeBytes = 0;
 
             fileDataArray = rawFiles.map(file => {
@@ -889,6 +924,8 @@
                 };
             });
 
+            batches = buildBatches(fileDataArray);
+
             document.getElementById('uploadView').classList.add('hidden');
             document.getElementById('actionBar').classList.add('hidden');
             document.getElementById('processingView').classList.remove('hidden');
@@ -898,9 +935,16 @@
             const sourceList = document.getElementById('sourceList');
             const targetList = document.getElementById('targetList');
             const packet = document.getElementById('dataPacket');
+            const stepDelay = fileDataArray.length > 40 ? 45 : 130;
 
             for (let i = 0; i < fileDataArray.length; i++) {
                 if (runId !== currentRunId) return;
+
+                if (i % BATCH_SIZE === 0) {
+                    const bIdx = Math.floor(i / BATCH_SIZE);
+                    sourceList.appendChild(createBatchDivider(bIdx, batches[bIdx]));
+                    targetList.appendChild(createBatchDivider(bIdx, batches[bIdx]));
+                }
 
                 const item = fileDataArray[i];
                 const tag = padIndex(i);
@@ -913,7 +957,7 @@
                 void packet.offsetWidth;
                 packet.classList.add('animate-packet');
 
-                await sleep(autoDownload ? 150 : 200);
+                await sleep(stepDelay);
                 if (runId !== currentRunId) return;
 
                 const targetRow = createFileRow(tag, item.newName, item.sizeStr, i);
@@ -921,19 +965,13 @@
                 targetList.scrollTop = targetList.scrollHeight;
 
                 updateCounters(i + 1);
-
-                if (autoDownload) {
-                    downloadIndividualFile(i, false);
-                    if (i < fileDataArray.length - 1) {
-                        await sleep(AUTO_DELAY_MS);
-                    }
-                } else {
-                    await sleep(60);
-                }
+                await sleep(20);
             }
 
             if (runId !== currentRunId) return;
-            updateNextButton();
+
+            renderBatchButtons();
+            updateNextBatchButton();
             document.getElementById('actionBar').classList.remove('hidden');
         }
 
@@ -947,9 +985,10 @@
             return { dosTime: dosTime & 0xFFFF, dosDate: dosDate & 0xFFFF };
         }
 
-        async function computeFileCrc32(file) {
+        async function computeFileCrc32(file, runId) {
             let crc = 0xFFFFFFFF;
             for (let offset = 0; offset < file.size; offset += CRC_CHUNK_BYTES) {
+                if (runId !== currentRunId) return null;
                 const buf = await file.slice(offset, offset + CRC_CHUNK_BYTES).arrayBuffer();
                 const bytes = new Uint8Array(buf);
                 for (let i = 0; i < bytes.length; i++) {
@@ -959,7 +998,7 @@
             return (crc ^ 0xFFFFFFFF) >>> 0;
         }
 
-        // Builder ZIP (STORE) care păstrează pozele ca referințe Blob fără să le copieze în RAM
+        // Builder ZIP (STORE) care păstrează fișierele ca referințe Blob, fără să le copieze în RAM
         async function buildStoreZipBlob(items, runId, onProgress) {
             if (items.length > ZIP32_MAX_FILES) {
                 throw new Error('Prea multe fișiere pentru formatul ZIP32 (maxim 65.535).');
@@ -974,7 +1013,7 @@
             });
 
             if (estimatedBytes > ZIP32_MAX_BYTES) {
-                throw new Error('Lotul depășește limita ZIP standard (~4 GB). Selectează mai puține poze sau folosește descărcarea 1 câte 1.');
+                throw new Error('Acest lot depășește limita ZIP standard (~4 GB). Folosește butoanele individuale [ ⬇️ ].');
             }
 
             const parts = [];
@@ -989,12 +1028,13 @@
                 const nameBytes = encodedNames[i];
                 const fileSize = file.size;
                 const { dosTime, dosDate } = getDosDateTime(file.lastModified);
+                const pct = Math.round(((i + 1) / items.length) * 100);
 
-                onProgress(`Pregătire ${padIndex(i)} / ${items.length}: ${item.newName}`);
+                onProgress(`Pregătire ${i + 1}/${items.length} (${pct}%): ${item.newName}`);
                 await sleep(0);
 
-                const crc = await computeFileCrc32(file);
-                if (runId !== currentRunId) return null;
+                const crc = await computeFileCrc32(file, runId);
+                if (crc === null || runId !== currentRunId) return null;
 
                 const lfh = new Uint8Array(30 + nameBytes.length);
                 const lfhView = new DataView(lfh.buffer);
@@ -1060,53 +1100,61 @@
             return new Blob(parts, { type: 'application/zip' });
         }
 
-        async function downloadZip() {
-            if (isBuildingZip || fileDataArray.length === 0) return;
+        function downloadNextBatch() {
+            if (batches.length === 0 || isBuildingZip) return;
+            if (downloadedBatches.size >= batches.length) {
+                nextBatchIdx = 0;
+            }
+            downloadBatch(nextBatchIdx);
+        }
 
-            const rawName = document.getElementById('zipName').value.trim() || 'Pachet_Date_CR2';
-            const safeName = rawName.replace(/\.zip$/i, '').replace(/[\/\\:*?"<>|]/g, '_').trim() || 'Pachet_Date_CR2';
-            const btn = document.getElementById('zipBuildBtn');
-            const prog = document.getElementById('zipProgress');
+        async function downloadBatch(batchIdx) {
+            const batch = batches[batchIdx];
+            if (!batch || isBuildingZip) return;
+
+            const baseName = getSafeZipBaseName();
+            const zipFilename = batches.length === 1
+                ? `${baseName}.zip`
+                : `${baseName}_lot${batchIdx + 1}.zip`;
+
             const runId = currentRunId;
+            const prog = document.getElementById('batchProgress');
+            const mainBtn = document.getElementById('nextBatchBtn');
 
             isBuildingZip = true;
-            btn.disabled = true;
-            btn.textContent = '[ SE CREEAZĂ ARHIVA... ]';
+            setBatchControlsDisabled(true);
+            mainBtn.textContent = `[ ⏳ SE PREGĂTEȘTE LOT ${batchIdx + 1}/${batches.length}... ]`;
             prog.classList.remove('hidden');
 
             try {
-                const zipBlob = await buildStoreZipBlob(fileDataArray, runId, text => {
+                const zipBlob = await buildStoreZipBlob(batch.items, runId, text => {
                     prog.textContent = text;
                 });
 
                 if (!zipBlob || runId !== currentRunId) return;
 
-                releaseZipUrl();
-                activeZipUrl = URL.createObjectURL(zipBlob);
-                const a = document.createElement('a');
-                a.href = activeZipUrl;
-                a.download = `${safeName}.zip`;
-                a.style.display = 'none';
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
+                triggerDownloadBlob(zipBlob, zipFilename, ZIP_REVOKE_MS);
 
-                zipRevokeTimer = setTimeout(releaseZipUrl, ZIP_REVOKE_MS);
+                downloadedBatches.add(batchIdx);
+                nextBatchIdx = (batchIdx + 1) % batches.length;
 
-                prog.textContent = `Gata! Descărcarea "${safeName}.zip" a pornit.`;
-                btn.textContent = '[ ✔️ ZIP TRIMIS ]';
+                const pill = document.getElementById(`batch-pill-${batchIdx}`);
+                if (pill) {
+                    pill.classList.add('is-downloaded');
+                    pill.textContent = `✔️ LOT ${batchIdx + 1}\n${batch.rangeLabel}`;
+                }
+
+                prog.textContent = `Gata! Descărcarea "${zipFilename}" a pornit.`;
             } catch (err) {
-                console.error('Eroare ZIP:', err);
-                showError(err && err.message ? err.message : 'Eroare la crearea arhivei ZIP. Folosește butonul 1 câte 1.');
-                prog.textContent = 'Eroare la arhivare.';
-                btn.textContent = '[ GENEREAZĂ & DESCARCĂ ZIP ]';
+                console.error('Eroare lot ZIP:', err);
+                showError(err && err.message ? err.message : 'Eroare la crearea arhivei pentru acest lot.');
+                prog.textContent = `Eroare la LOT ${batchIdx + 1}.`;
             } finally {
                 isBuildingZip = false;
-                setTimeout(() => {
-                    if (runId !== currentRunId) return;
-                    btn.disabled = false;
-                    btn.textContent = '[ GENEREAZĂ & DESCARCĂ ZIP ]';
-                }, 2000);
+                if (runId === currentRunId) {
+                    setBatchControlsDisabled(false);
+                    updateCounters();
+                }
             }
         }
     </script>
