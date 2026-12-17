@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>CR3 to CR2 - Data Link</title>
-    
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: 'unsafe-inline' https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline';">
-    
+
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: 'unsafe-inline' https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob:;">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
@@ -23,10 +23,10 @@
             background-color: var(--matrix-dark);
             color: var(--matrix-olive);
             font-family: 'Courier New', Courier, monospace;
-            overflow: hidden; 
+            overflow: hidden;
             margin: 0;
             padding: 0;
-            height: 100dvh; 
+            height: 100dvh;
             display: flex;
             flex-direction: column;
         }
@@ -42,27 +42,50 @@
             font-weight: bold;
             text-transform: uppercase;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             box-shadow: 0 0 8px var(--matrix-glow);
             border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 14px 24px;
+            padding: 12px 20px;
         }
 
         .btn-matrix:active, .btn-matrix:hover:not(:disabled) {
             background-color: var(--matrix-olive);
             color: var(--matrix-dark);
-            box-shadow: 0 0 20px var(--matrix-olive-light);
+            box-shadow: 0 0 18px var(--matrix-olive-light);
         }
 
         .btn-matrix:disabled {
-            opacity: 0.5;
+            opacity: 0.45;
             cursor: not-allowed;
             border-color: #333;
-            color: #555;
+            color: #666;
             box-shadow: none;
+        }
+
+        .btn-mini {
+            border: 1px solid var(--matrix-olive);
+            color: var(--matrix-olive-light);
+            padding: 6px 10px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-mini:active, .btn-mini:hover:not(:disabled) {
+            background-color: var(--matrix-olive);
+            color: var(--matrix-dark);
+        }
+
+        .btn-mini:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
         }
 
         .input-matrix {
@@ -73,8 +96,20 @@
             font-family: 'Courier New', Courier, monospace;
             outline: none;
             width: 100%;
-            font-size: 16px; 
+            font-size: 16px;
             border-radius: 4px;
+        }
+
+        .input-matrix:focus {
+            box-shadow: 0 0 12px var(--matrix-glow);
+            border-color: var(--matrix-olive-light);
+        }
+
+        .checkbox-matrix {
+            accent-color: var(--matrix-olive-light);
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
         }
 
         .upload-pulse {
@@ -92,13 +127,13 @@
             justify-content: center;
             flex-shrink: 0;
             width: 100%;
-            height: 3rem; 
+            height: 2.25rem;
         }
-        
+
         .tube-line {
-            width: 4px; 
+            width: 4px;
             height: 100%;
-            background: rgba(85, 107, 47, 0.2);
+            background: rgba(85, 107, 47, 0.25);
             position: relative;
             overflow: hidden;
             border-radius: 4px;
@@ -109,94 +144,94 @@
             left: 0;
             top: 0;
             width: 100%;
-            height: 20px;
+            height: 18px;
             background: var(--matrix-olive-light);
-            box-shadow: 0 0 15px 5px var(--matrix-olive-light);
+            box-shadow: 0 0 14px 4px var(--matrix-olive-light);
             opacity: 0;
         }
 
         .animate-packet {
-            animation: moveDown 0.6s ease-in-out forwards;
+            animation: moveDown 0.55s ease-in-out forwards;
         }
 
         @keyframes moveDown {
-            0% { top: -20px; opacity: 1; }
+            0% { top: -18px; opacity: 1; }
             80% { opacity: 1; }
             100% { top: 100%; opacity: 0; }
         }
 
         @media (min-width: 768px) {
-            .tube-wrapper { width: 6rem; height: 100%; }
+            .tube-wrapper { width: 5.5rem; height: 100%; }
             .tube-line { width: 100%; height: 4px; }
-            .packet { width: 30px; height: 100%; }
-            .animate-packet { animation: moveRight 0.6s ease-in-out forwards; }
+            .packet { width: 28px; height: 100%; }
+            .animate-packet { animation: moveRight 0.55s ease-in-out forwards; }
         }
 
         @keyframes moveRight {
-            0% { left: -30px; opacity: 1; }
+            0% { left: -28px; opacity: 1; }
             80% { opacity: 1; }
             100% { left: 100%; opacity: 0; }
         }
 
         .file-item {
-            padding: 10px 8px;
+            padding: 8px 6px;
             border-bottom: 1px dashed rgba(85, 107, 47, 0.3);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             opacity: 0;
-            animation: fadeIn 0.4s ease-out forwards;
+            animation: fadeIn 0.3s ease-out forwards;
             gap: 8px;
         }
-        
+
         .file-info {
             flex: 1;
+            min-width: 0;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
         }
 
         .file-name {
             white-space: nowrap;
             overflow: hidden;
-            text-overflow: ellipsis; 
+            text-overflow: ellipsis;
         }
 
         .file-size {
             opacity: 0.8;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: bold;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+            from { opacity: 0; transform: translateY(3px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .btn-download-single {
             border: 1px solid var(--matrix-olive);
-            padding: 8px 12px;
-            font-size: 0.8rem;
+            padding: 6px 10px;
+            font-size: 0.75rem;
             font-weight: bold;
             border-radius: 4px;
             color: var(--matrix-olive-light);
             transition: all 0.2s;
             white-space: nowrap;
             cursor: pointer;
+            flex-shrink: 0;
         }
-        
-        .btn-download-single:hover:not(:disabled) {
+
+        .btn-download-single:hover,
+        .btn-download-single:active {
             background-color: var(--matrix-olive);
             color: black;
         }
 
-        /* Starea butonului cand a fost descarcat */
-        .btn-download-single:disabled {
-            border-color: #444;
-            color: #888;
-            background-color: transparent;
-            cursor: default;
+        .btn-download-single.is-downloaded {
+            border-color: rgba(107, 142, 35, 0.45);
+            color: var(--matrix-olive-light);
+            background-color: rgba(85, 107, 47, 0.14);
         }
 
         .modal-content {
@@ -206,102 +241,201 @@
         }
     </style>
 </head>
-<body class="p-3 md:p-6">
+<body class="p-2.5 md:p-6">
 
-    <!-- Modal Erori -->
-    <div id="errorModal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <!-- MODAL EROARE -->
+    <div id="errorModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
         <div class="modal-content p-6 max-w-sm w-full text-center rounded-lg">
             <h2 class="text-[var(--matrix-alert)] text-xl font-bold mb-4 tracking-wider">SYSTEM_ERROR</h2>
-            <p id="errorMessage" class="text-[var(--matrix-alert)] mb-6 text-sm">Fișier invalid detectat.</p>
-            <button onclick="closeError()" class="w-full py-3 text-sm font-bold border-2 border-[var(--matrix-alert)] text-[var(--matrix-alert)] hover:bg-[var(--matrix-alert)] hover:text-white transition-colors rounded">
-                [ REBOOT_SYSTEM ]
+            <p id="errorMessage" class="text-[var(--matrix-alert)] mb-6 text-sm whitespace-pre-line">Fișier invalid detectat.</p>
+            <button type="button" onclick="closeError()" class="w-full py-3 text-sm font-bold border-2 border-[var(--matrix-alert)] text-[var(--matrix-alert)] hover:bg-[var(--matrix-alert)] hover:text-white transition-colors rounded">
+                [ ÎNCHIDE ]
             </button>
         </div>
     </div>
 
     <!-- ECRAN 1: UPLOAD -->
-    <div id="uploadView" class="flex-1 flex flex-col items-center justify-center transition-opacity duration-500 w-full max-w-md mx-auto">
-        <h1 class="text-3xl md:text-5xl font-bold mb-6 tracking-widest text-center">DATA_LINK</h1>
-        <p class="mb-10 opacity-75 text-center text-sm md:text-base px-2">
-            Atașați fișiere RAW (.CR3 / .CR2). 
-            <br><span class="text-xs opacity-60">(Fără limită de număr)</span>
+    <div id="uploadView" class="flex-1 flex flex-col items-center justify-center transition-opacity duration-500 w-full max-w-md mx-auto px-2">
+        <h1 class="text-3xl md:text-5xl font-bold mb-5 tracking-widest text-center">DATA_LINK</h1>
+        <p class="mb-6 opacity-75 text-center text-sm md:text-base">
+            Atașați fișiere RAW (.CR3 / .CR2).
+            <br><span class="text-xs opacity-65">(Fără limită • Descărcare sigură fără crash RAM)</span>
         </p>
-        
-        <label for="fileInput" class="btn-matrix upload-pulse w-full text-lg cursor-pointer">
+
+        <label class="flex items-center gap-3 mb-8 text-xs md:text-sm cursor-pointer select-none border border-[var(--matrix-olive)]/60 px-4 py-3 rounded bg-black/40 w-full justify-center">
+            <input type="checkbox" id="autoDownloadToggle" checked class="checkbox-matrix">
+            <span>AUTO_DOWNLOAD (unu câte unul)</span>
+        </label>
+
+        <label for="fileInput" class="btn-matrix upload-pulse w-full text-base md:text-lg cursor-pointer py-4">
             [ INIȚIAZĂ UPLOAD ]
         </label>
-        <input type="file" id="fileInput" multiple accept=".cr3,.cr2" class="hidden" onchange="handleFiles(event)">
+        <input type="file" id="fileInput" multiple accept=".cr3,.cr2,.CR3,.CR2" class="sr-only" onchange="handleFiles(event)">
     </div>
 
     <!-- ECRAN 2: PROCESARE -->
-    <div id="processingView" class="hidden flex-1 flex-col md:flex-row w-full h-full gap-2 md:gap-6 overflow-hidden relative">
+    <div id="processingView" class="hidden flex-1 flex-col w-full h-full gap-2 md:gap-3 overflow-hidden relative min-h-0">
 
-        <div class="flex-1 border border-[var(--matrix-olive)] rounded-lg p-3 md:p-5 flex flex-col overflow-hidden bg-black/40 mt-12 md:mt-0">
-            <h2 class="text-center border-b border-[var(--matrix-olive)] pb-2 mb-2 font-bold tracking-widest text-sm md:text-base">SOURCE [.CR3]</h2>
-            <div id="sourceList" class="overflow-y-auto flex-1 pr-1 custom-scrollbar"></div>
-        </div>
-
-        <div class="tube-wrapper">
-            <div class="tube-line">
-                <div id="dataPacket" class="packet"></div>
+        <!-- BARĂ STATUS & CONTROALE -->
+        <div class="flex items-center justify-between gap-2 border border-[var(--matrix-olive)]/60 rounded-lg px-3 py-2 bg-black/50 text-xs flex-shrink-0">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-4 min-w-0">
+                <span class="font-bold text-[var(--matrix-olive-light)]">
+                    PROCESATE: <span id="processedCounter">0 / 0</span>
+                </span>
+                <span class="opacity-85">
+                    DESCĂRCATE: <span id="downloadedCounter">0 / 0</span>
+                </span>
             </div>
-        </div>
-
-        <div class="flex-1 border border-[var(--matrix-olive)] rounded-lg p-3 md:p-5 flex flex-col overflow-hidden bg-black/40 relative">
-            <h2 class="text-center border-b border-[var(--matrix-olive)] pb-2 mb-2 font-bold tracking-widest text-[var(--matrix-olive-light)] text-sm md:text-base">TARGET [.CR2]</h2>
-            <div id="targetList" class="overflow-y-auto flex-1 pr-1 custom-scrollbar"></div>
-            
-            <div id="finishContainer" class="hidden w-full pt-3 mt-2 border-t border-[var(--matrix-olive)]/30 gap-2 flex-col">
-                <button onclick="showDownloadMenu()" class="btn-matrix w-full py-2 text-sm opacity-50 hover:opacity-100" style="border-style: dashed;">
-                    [ ARHIVARE ZIP (Opțional) ]
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button type="button" id="pauseBtn" onclick="togglePause()" class="btn-mini">
+                    [ PAUZĂ ]
                 </button>
-                <button onclick="resetApp()" class="w-full py-3 text-sm border border-[var(--matrix-olive)] bg-[var(--matrix-olive)]/10 text-[var(--matrix-olive)] hover:bg-[var(--matrix-olive)] hover:text-black transition-colors rounded font-bold">
-                    [ REBOOT COMPLET SISTEM ]
+                <button type="button" onclick="resetApp()" class="btn-mini">
+                    [ ↩️ ÎNAPOI ]
                 </button>
             </div>
         </div>
-        
-        <!-- OVERLAY DOWNLOAD ZIP -->
+
+        <!-- SPLIT SCREEN -->
+        <div class="flex-1 flex flex-col md:flex-row gap-2 md:gap-5 overflow-hidden min-h-0">
+
+            <!-- Stânga / Sus: Sursă -->
+            <div class="flex-1 min-h-0 border border-[var(--matrix-olive)] rounded-lg p-2.5 md:p-4 flex flex-col overflow-hidden bg-black/40">
+                <h2 class="text-center border-b border-[var(--matrix-olive)] pb-1.5 mb-1.5 font-bold tracking-widest text-xs md:text-sm flex-shrink-0">
+                    SOURCE [.CR3]
+                </h2>
+                <div id="sourceList" class="overflow-y-auto flex-1 min-h-0 pr-1"></div>
+            </div>
+
+            <!-- Mijloc: Tub Animație -->
+            <div class="tube-wrapper">
+                <div class="tube-line">
+                    <div id="dataPacket" class="packet"></div>
+                </div>
+            </div>
+
+            <!-- Dreapta / Jos: Țintă -->
+            <div class="flex-1 min-h-0 border border-[var(--matrix-olive)] rounded-lg p-2.5 md:p-4 flex flex-col overflow-hidden bg-black/40">
+                <h2 class="text-center border-b border-[var(--matrix-olive)] pb-1.5 mb-1.5 font-bold tracking-widest text-[var(--matrix-olive-light)] text-xs md:text-sm flex-shrink-0">
+                    TARGET [.CR2]
+                </h2>
+                <div id="targetList" class="overflow-y-auto flex-1 min-h-0 pr-1"></div>
+
+                <!-- Acțiuni finale -->
+                <div id="finishContainer" class="hidden flex-col gap-1.5 w-full pt-2.5 mt-1.5 border-t border-[var(--matrix-olive)]/30 flex-shrink-0">
+                    <button type="button" id="reDownloadBtn" onclick="reDownloadAll()" class="btn-matrix w-full py-2.5 text-xs md:text-sm">
+                        [ RE-DESCARCĂ TOT (1 CÂTE 1) ]
+                    </button>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="showDownloadMenu()" class="flex-1 py-2 text-xs border border-dashed border-[var(--matrix-olive)]/70 text-[var(--matrix-olive)] hover:bg-[var(--matrix-olive)] hover:text-black transition-colors rounded">
+                            [ ZIP (Lot mic) ]
+                        </button>
+                        <button type="button" onclick="resetApp()" class="flex-1 py-2 text-xs border border-[var(--matrix-olive)] bg-[var(--matrix-olive)]/15 text-[var(--matrix-olive-light)] hover:bg-[var(--matrix-olive)] hover:text-black transition-colors rounded font-bold">
+                            [ ALTE POZE ]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERLAY ZIP (Doar opțional, încărcat leneș ca să nu ocupe RAM) -->
         <div id="downloadOverlay" class="absolute inset-0 z-30 bg-[var(--matrix-dark)]/95 backdrop-blur-md hidden flex-col items-center justify-center p-4">
             <div class="w-full max-w-sm flex flex-col items-center">
-                <h3 class="text-2xl mb-8 text-[var(--matrix-olive-light)] font-bold tracking-widest">ARHIVARE ZIP</h3>
-                
-                <div class="w-full flex flex-col gap-2 mb-8">
-                    <label class="text-sm opacity-80 pl-1">Nume Arhivă ZIP:</label>
+                <h3 class="text-xl md:text-2xl mb-2 text-[var(--matrix-olive-light)] font-bold tracking-widest">ARHIVARE ZIP</h3>
+                <p id="zipSizeInfo" class="text-xs opacity-80 mb-4 text-center"></p>
+
+                <p id="ramWarning" class="hidden text-xs text-[var(--matrix-alert)] mb-5 text-center font-bold border border-[var(--matrix-alert)] p-2.5 rounded bg-black/60">
+                    ⚠️ ATENȚIE: Peste 150 MB în ZIP! Pe telefon browserul poate da crash din lipsă de RAM. Folosește descărcarea automată 1 câte 1.
+                </p>
+
+                <div class="w-full flex flex-col gap-2 mb-6">
+                    <label for="zipName" class="text-sm opacity-80 pl-1">Nume Arhivă ZIP:</label>
                     <input type="text" id="zipName" value="Pachet_Date_CR2" class="input-matrix" placeholder="Numele arhivei..." autocomplete="off">
                 </div>
-                
-                <button onclick="downloadZip()" id="downloadBtn" class="btn-matrix w-full mb-4 text-base">
-                    [ GENEREAZĂ & DOWNLOAD ZIP ]
+
+                <button type="button" onclick="downloadZip()" id="downloadBtn" class="btn-matrix w-full mb-3 text-sm md:text-base">
+                    [ GENEREAZĂ &amp; DOWNLOAD ZIP ]
                 </button>
-                
-                <button onclick="hideDownloadMenu()" class="w-full py-2 mb-4 text-sm border border-dashed border-[var(--matrix-olive)] text-[var(--matrix-olive)] hover:bg-[var(--matrix-olive)] hover:text-black transition-colors rounded">
-                    < ÎNAPOI LA FIȘIERE INDIVIDUALE
+
+                <button type="button" onclick="hideDownloadMenu()" class="w-full py-2.5 text-sm border border-dashed border-[var(--matrix-olive)] text-[var(--matrix-olive)] hover:bg-[var(--matrix-olive)] hover:text-black transition-colors rounded">
+                    &lt; ÎNAPOI LA LISTĂ
                 </button>
             </div>
         </div>
     </div>
 
     <script>
+        const DOWNLOAD_DELAY_MS = 1200; // Pauză între descărcări automate (crește la 2000 dacă telefonul sare fișiere)
+        const REVOKE_DELAY_MS = 3500;   // Timp suficient ca Android/iOS să preia fișierul înainte de eliberarea URL-ului
+        const ZIP_WARN_BYTES = 150 * 1024 * 1024;
+
         let fileDataArray = [];
-        let zip = null;
-        let isProcessing = false; // Flag pentru a preveni rulări multiple
+        let downloadedSet = new Set();
+        let totalSizeBytes = 0;
+        let currentRunId = 0;
+        let isPaused = false;
+        let isRedownloading = false;
 
         function formatBytesToMB(bytes) {
             return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
         }
 
-        function showError(message) {
-            document.getElementById('errorMessage').innerText = message;
-            document.getElementById('errorModal').classList.remove('hidden');
+        function padIndex(i) {
+            return '#' + String(i + 1).padStart(2, '0');
         }
-        function closeError() { document.getElementById('errorModal').classList.add('hidden'); }
+
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        async function waitIfPaused(runId) {
+            while (isPaused && runId === currentRunId) {
+                await sleep(150);
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('errorMessage').textContent = message;
+            const modal = document.getElementById('errorModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeError() {
+            const modal = document.getElementById('errorModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateCounters(processedCount) {
+            const total = fileDataArray.length || 0;
+            if (typeof processedCount === 'number') {
+                document.getElementById('processedCounter').textContent = `${processedCount} / ${total}`;
+            }
+            document.getElementById('downloadedCounter').textContent = `${downloadedSet.size} / ${total}`;
+        }
+
+        function togglePause() {
+            isPaused = !isPaused;
+            document.getElementById('pauseBtn').textContent = isPaused ? '[ CONTINUĂ ]' : '[ PAUZĂ ]';
+        }
 
         function showDownloadMenu() {
             const overlay = document.getElementById('downloadOverlay');
+            const ramWarning = document.getElementById('ramWarning');
+            const zipSizeInfo = document.getElementById('zipSizeInfo');
+
+            zipSizeInfo.textContent = `Total: ${formatBytesToMB(totalSizeBytes)} (${fileDataArray.length} fișiere)`;
+            if (totalSizeBytes > ZIP_WARN_BYTES) {
+                ramWarning.classList.remove('hidden');
+            } else {
+                ramWarning.classList.add('hidden');
+            }
+
             overlay.classList.remove('hidden');
             overlay.classList.add('flex');
         }
+
         function hideDownloadMenu() {
             const overlay = document.getElementById('downloadOverlay');
             overlay.classList.add('hidden');
@@ -309,177 +443,289 @@
         }
 
         function resetApp() {
+            currentRunId++; // Oprește instant orice buclă activă
+            isPaused = false;
+            isRedownloading = false;
             fileDataArray = [];
-            zip = null;
-            isProcessing = false;
-            
-            // Resetează complet input-ul file
-            const fileInput = document.getElementById('fileInput');
-            fileInput.value = '';
-            
-            document.getElementById('sourceList').innerHTML = '';
-            document.getElementById('targetList').innerHTML = '';
-            
+            downloadedSet.clear();
+            totalSizeBytes = 0;
+
+            document.getElementById('fileInput').value = '';
+            document.getElementById('sourceList').replaceChildren();
+            document.getElementById('targetList').replaceChildren();
+
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.textContent = '[ PAUZĂ ]';
+            pauseBtn.classList.remove('hidden');
+
+            const reBtn = document.getElementById('reDownloadBtn');
+            reBtn.disabled = false;
+            reBtn.textContent = '[ RE-DESCARCĂ TOT (1 CÂTE 1) ]';
+
+            document.getElementById('processedCounter').textContent = '0 / 0';
+            document.getElementById('downloadedCounter').textContent = '0 / 0';
+
             hideDownloadMenu();
-            
+
+            const finish = document.getElementById('finishContainer');
+            finish.classList.add('hidden');
+            finish.classList.remove('flex');
+
             const procView = document.getElementById('processingView');
             procView.classList.add('hidden');
             procView.classList.remove('flex');
-            
+
             document.getElementById('uploadView').classList.remove('hidden');
-            document.getElementById('finishContainer').classList.add('hidden');
-            
+
             const dBtn = document.getElementById('downloadBtn');
-            dBtn.innerText = '[ GENEREAZĂ & DOWNLOAD ZIP ]';
+            dBtn.textContent = '[ GENEREAZĂ & DOWNLOAD ZIP ]';
             dBtn.disabled = false;
         }
 
-        // --- SISTEMUL DE DESCĂRCARE INDIVIDUALĂ CU BIFĂ ---
+        // Descărcare directă din fișierul local (consum minim RAM)
         function downloadIndividualFile(index) {
             const data = fileDataArray[index];
-            const btn = document.getElementById(`btn-dl-${index}`);
-            
+            if (!data) return;
+
             const url = URL.createObjectURL(data.file);
             const a = document.createElement('a');
             a.href = url;
             a.download = data.newName;
+            a.style.display = 'none';
             document.body.appendChild(a);
             a.click();
-            
-            // Schimbăm starea butonului să arate că a fost descărcat
-            btn.innerHTML = '[ ✔️ DESCARCAT ]';
-            btn.disabled = true;
-            
-            // Curățare memorie instantanee
+
+            downloadedSet.add(index);
+            const btn = document.getElementById(`btn-dl-${index}`);
+            if (btn) {
+                btn.textContent = `[ ✔️ ${padIndex(index)} ]`;
+                btn.classList.add('is-downloaded');
+                btn.title = 'Apasă din nou dacă vrei să re-descarci';
+            }
+            updateCounters();
+
             setTimeout(() => {
-                document.body.removeChild(a);
+                if (a.parentNode) document.body.removeChild(a);
                 URL.revokeObjectURL(url);
-            }, 100);
+            }, REVOKE_DELAY_MS);
+        }
+
+        function createFileItemElement(tag, name, sizeStr, buttonConfig) {
+            const row = document.createElement('div');
+            row.className = 'file-item' + (buttonConfig ? ' text-[var(--matrix-olive-light)]' : '');
+
+            const info = document.createElement('div');
+            info.className = 'file-info';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'file-name';
+            nameSpan.textContent = `${tag} > ${name}`;
+
+            const sizeSpan = document.createElement('span');
+            sizeSpan.className = 'file-size';
+            sizeSpan.textContent = sizeStr;
+
+            info.appendChild(nameSpan);
+            info.appendChild(sizeSpan);
+            row.appendChild(info);
+
+            if (buttonConfig) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = buttonConfig.id;
+                btn.className = 'btn-download-single';
+                btn.textContent = buttonConfig.label;
+                btn.addEventListener('click', () => downloadIndividualFile(buttonConfig.index));
+                row.appendChild(btn);
+            }
+
+            return row;
         }
 
         async function handleFiles(event) {
-            if (isProcessing) return; // Previne dublul-click
-            
             const rawFiles = Array.from(event.target.files);
+            event.target.value = ''; // Permite reselectarea acelorași fișiere imediat
             if (rawFiles.length === 0) return;
 
-            isProcessing = true;
-            fileDataArray = [];
-            
-            // 1. Validare Extensii
             for (let i = 0; i < rawFiles.length; i++) {
-                const file = rawFiles[i];
-                const fileName = file.name.toLowerCase();
-                
-                if (!fileName.endsWith('.cr3') && !fileName.endsWith('.cr2')) {
-                    showError(`Fișier nepermis: ${file.name}\nDoar extensiile .CR3 și .CR2 sunt acceptate.`);
-                    event.target.value = ''; // Reset the input
-                    isProcessing = false;
+                const lower = rawFiles[i].name.toLowerCase();
+                if (!lower.endsWith('.cr3') && !lower.endsWith('.cr2')) {
+                    showError(`Fișier nepermis: ${rawFiles[i].name}\nDoar extensiile .CR3 și .CR2 sunt acceptate.`);
                     return;
                 }
             }
 
-            // 2. Trecem la UI-ul de procesare
+            const runId = ++currentRunId;
+            const autoDownload = document.getElementById('autoDownloadToggle').checked;
+            isPaused = false;
+            isRedownloading = false;
+            downloadedSet.clear();
+            totalSizeBytes = 0;
+
+            fileDataArray = rawFiles.map(file => {
+                totalSizeBytes += file.size;
+                const dotIdx = file.name.lastIndexOf('.');
+                const base = dotIdx > 0 ? file.name.substring(0, dotIdx) : file.name;
+                return {
+                    file,
+                    originalName: file.name,
+                    newName: base + '.CR2',
+                    sizeStr: `[${formatBytesToMB(file.size)}]`
+                };
+            });
+
             document.getElementById('uploadView').classList.add('hidden');
             const procView = document.getElementById('processingView');
             procView.classList.remove('hidden');
             procView.classList.add('flex');
 
-            zip = new JSZip();
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.textContent = '[ PAUZĂ ]';
+            pauseBtn.classList.remove('hidden');
+
+            const finish = document.getElementById('finishContainer');
+            finish.classList.add('hidden');
+            finish.classList.remove('flex');
+
+            updateCounters(0);
+
             const sourceList = document.getElementById('sourceList');
             const targetList = document.getElementById('targetList');
             const dataPacket = document.getElementById('dataPacket');
 
-            // 3. Procesarea animată FĂRĂ LIMITĂ
-            for (let i = 0; i < rawFiles.length; i++) {
-                const file = rawFiles[i];
-                const originalName = file.name;
-                const sizeStr = `[${formatBytesToMB(file.size)}]`;
-                
-                const newName = originalName.substring(0, originalName.lastIndexOf('.')) + '.CR2';
-                zip.file(newName, file);
-                
-                fileDataArray.push({
-                    file: file,
-                    newName: newName
-                });
+            for (let i = 0; i < fileDataArray.length; i++) {
+                await waitIfPaused(runId);
+                if (runId !== currentRunId) return;
 
-                // Apariție Sursă
-                const sourceEl = document.createElement('div');
-                sourceEl.className = 'file-item';
-                sourceEl.innerHTML = `
-                    <div class="file-info">
-                        <span class="file-name">> ${originalName}</span>
-                        <span class="file-size">${sizeStr}</span>
-                    </div>`;
+                const item = fileDataArray[i];
+                const tag = padIndex(i);
+
+                // 1. Apare în Sursă
+                const sourceEl = createFileItemElement(tag, item.originalName, item.sizeStr, null);
                 sourceList.appendChild(sourceEl);
                 sourceList.scrollTop = sourceList.scrollHeight;
 
-                // Animație
+                // 2. Animație prin tub
                 dataPacket.classList.remove('animate-packet');
-                void dataPacket.offsetWidth; 
+                void dataPacket.offsetWidth;
                 dataPacket.classList.add('animate-packet');
 
-                await new Promise(r => setTimeout(r, 250)); // Animație rapidă
+                await sleep(300);
+                await waitIfPaused(runId);
+                if (runId !== currentRunId) return;
 
-                // Apariție Țintă cu Buton (Are un ID unic pentru a-l găsi la click)
-                const targetEl = document.createElement('div');
-                targetEl.className = 'file-item text-[var(--matrix-olive-light)]';
-                targetEl.innerHTML = `
-                    <div class="file-info pr-2">
-                        <span class="file-name">> ${newName}</span>
-                        <span class="file-size">${sizeStr}</span>
-                    </div>
-                    <button id="btn-dl-${i}" onclick="downloadIndividualFile(${i})" class="btn-download-single flex-shrink-0">
-                        [ ⬇️ ]
-                    </button>
-                `;
+                // 3. Apare în Țintă cu buton numerotat
+                const targetEl = createFileItemElement(tag, item.newName, item.sizeStr, {
+                    id: `btn-dl-${i}`,
+                    index: i,
+                    label: `[ ${tag} ⬇️ ]`
+                });
                 targetList.appendChild(targetEl);
                 targetList.scrollTop = targetList.scrollHeight;
 
-                await new Promise(r => setTimeout(r, 100));
+                updateCounters(i + 1);
+
+                // 4. Descărcare automată secvențială (fără blocare RAM)
+                if (autoDownload) {
+                    downloadIndividualFile(i);
+                    if (i < fileDataArray.length - 1) {
+                        await sleep(DOWNLOAD_DELAY_MS);
+                    }
+                } else {
+                    await sleep(120);
+                }
             }
 
-            // Arată butoanele finale de jos
-            document.getElementById('finishContainer').classList.remove('hidden');
-            document.getElementById('finishContainer').classList.add('flex');
-            
-            // Permite un nou upload din UI
-            isProcessing = false;
+            if (runId !== currentRunId) return;
+
+            pauseBtn.classList.add('hidden');
+            finish.classList.remove('hidden');
+            finish.classList.add('flex');
+        }
+
+        async function reDownloadAll() {
+            if (isRedownloading || fileDataArray.length === 0) return;
+
+            const runId = ++currentRunId;
+            isRedownloading = true;
+            isPaused = false;
+
+            const pauseBtn = document.getElementById('pauseBtn');
+            pauseBtn.textContent = '[ PAUZĂ ]';
+            pauseBtn.classList.remove('hidden');
+
+            const reBtn = document.getElementById('reDownloadBtn');
+            reBtn.disabled = true;
+
+            for (let i = 0; i < fileDataArray.length; i++) {
+                await waitIfPaused(runId);
+                if (runId !== currentRunId) return;
+
+                reBtn.textContent = `[ SE DESCARCĂ ${padIndex(i)} / ${fileDataArray.length}... ]`;
+                downloadIndividualFile(i);
+
+                const btn = document.getElementById(`btn-dl-${i}`);
+                if (btn) btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+
+                if (i < fileDataArray.length - 1) {
+                    await sleep(DOWNLOAD_DELAY_MS);
+                }
+            }
+
+            if (runId !== currentRunId) return;
+
+            isRedownloading = false;
+            pauseBtn.classList.add('hidden');
+            reBtn.disabled = false;
+            reBtn.textContent = '[ RE-DESCARCĂ TOT (1 CÂTE 1) ]';
         }
 
         async function downloadZip() {
             const btn = document.getElementById('downloadBtn');
-            const nameInput = document.getElementById('zipName').value.trim() || 'Pachet_Date_CR2';
-            
-            btn.innerText = '[ SE COMPILEAZĂ... AȘTEPTAȚI ]';
+            const rawName = document.getElementById('zipName').value.trim() || 'Pachet_Date_CR2';
+            const safeName = rawName.replace(/[\/\\:*?"<>|]/g, '_');
+
+            if (typeof JSZip === 'undefined') {
+                showError('Librăria JSZip nu s-a putut încărca. Verifică conexiunea sau folosește descărcarea 1 câte 1.');
+                return;
+            }
+
+            btn.textContent = '[ SE COMPILEAZĂ... ]';
             btn.disabled = true;
 
+            let zip = new JSZip();
             try {
-                const content = await zip.generateAsync({ type: "blob", compression: "STORE" });
+                for (let i = 0; i < fileDataArray.length; i++) {
+                    zip.file(fileDataArray[i].newName, fileDataArray[i].file);
+                }
+
+                const content = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
                 const url = URL.createObjectURL(content);
-                const a = document.createElement("a");
+                const a = document.createElement('a');
                 a.href = url;
-                a.download = `${nameInput}.zip`;
+                a.download = `${safeName}.zip`;
+                a.style.display = 'none';
                 document.body.appendChild(a);
                 a.click();
-                
-                setTimeout(() => {
-                    document.body.removeChild(a);
-                    URL.revokeObjectURL(url);
-                    btn.innerText = '[ SUCCES ]';
-                    setTimeout(() => { btn.innerText = '[ GENEREAZĂ & DOWNLOAD ZIP ]'; btn.disabled = false; }, 3000);
-                }, 200);
 
+                setTimeout(() => {
+                    if (a.parentNode) document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, REVOKE_DELAY_MS);
+
+                btn.textContent = '[ SUCCES ]';
             } catch (error) {
-                console.error("Eroare ZIP:", error);
-                showError("SYSTEM_CRASH: Telefonul nu are suficientă memorie RAM pentru a crea arhiva ZIP. Folosiți butoanele individuale [ ⬇️ ].");
-                btn.innerText = '[ EROARE DE MEMORIE ]';
-                setTimeout(() => { btn.innerText = '[ GENEREAZĂ & DOWNLOAD ZIP ]'; btn.disabled = false; }, 3000);
+                console.error('Eroare ZIP:', error);
+                showError('Memorie RAM insuficientă pentru arhiva ZIP. Folosește descărcarea automată 1 câte 1.');
+                btn.textContent = '[ EROARE DE MEMORIE ]';
+            } finally {
+                zip = null; // Eliberăm referințele imediat
+                setTimeout(() => {
+                    btn.textContent = '[ GENEREAZĂ & DOWNLOAD ZIP ]';
+                    btn.disabled = false;
+                }, 2500);
             }
         }
     </script>
 </body>
 </html>
-
-
